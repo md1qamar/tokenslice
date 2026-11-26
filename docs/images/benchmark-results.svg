@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-label="TokenSlice Live Benchmark Results on Self Repository">
+  <rect width="940" height="430" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
+
+  <!-- Window Chrome -->
+  <rect x="1" y="1" width="938" height="36" rx="13" fill="#161b22" />
+  <circle cx="24" cy="19" r="6" fill="#ff5f56" />
+  <circle cx="44" cy="19" r="6" fill="#ffbd2e" />
+  <circle cx="64" cy="19" r="6" fill="#27c93f" />
+  <text x="470" y="23" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">node dist/cli.js bench . --top 5</text>
+
+  <!-- Header -->
+  <text x="24" y="64" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700">TokenSlice v0.1.0 &#x2014; Live AST Slicing &amp; Log Compression Benchmark</text>
+  <rect x="772" y="47" width="144" height="22" rx="6" fill="#052e16" stroke="#10b981" stroke-width="1" />
+  <text x="844" y="62" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">100% RECALL</text>
+  <text x="24" y="86" fill="#8b949e" font-family="ui-monospace, monospace" font-size="11.5">Indexed: 13 files  |  2,668 lines  |  87 AST symbols  |  26,931 raw tokens  |  code-bpe-estimator</text>
+
+  <!-- Section 1: Code Slicing Bars -->
+  <text x="24" y="116" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">1) CODE CONTEXT SLICING (Naive Target+Import File Reads vs. Surgical AST Slice)</text>
+
+  <!-- Legend -->
+  <rect x="650" y="104" width="12" height="12" rx="2" fill="#f59e0b" fill-opacity="0.75" />
+  <text x="668" y="114" fill="#8b949e" font-family="ui-monospace, monospace" font-size="11">Naive</text>
+  <rect x="720" y="104" width="12" height="12" rx="2" fill="#10b981" />
+  <text x="738" y="114" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">Sliced</text>
+
+  <!-- Row 1: runBenchmark -->
+  <text x="24" y="146" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">runBenchmark (benchmark.ts)</text>
+  <rect x="268" y="132" width="420" height="11" rx="3" fill="#f59e0b" fill-opacity="0.75" />
+  <rect x="268" y="145" width="103" height="11" rx="3" fill="#10b981" />
+  <text x="700" y="146" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">14,086 &#x2192; </text>
+  <text x="768" y="146" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3,467 (-75.4% | 100%)</text>
+
+  <!-- Row 2: sliceContext -->
+  <text x="24" y="180" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">sliceContext (contextSlicer.ts)</text>
+  <rect x="268" y="166" width="313" height="11" rx="3" fill="#f59e0b" fill-opacity="0.75" />
+  <rect x="268" y="179" width="107" height="11" rx="3" fill="#10b981" />
+  <text x="700" y="180" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">10,515 &#x2192; </text>
+  <text x="768" y="180" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3,576 (-66.0% | 100%)</text>
+
+  <!-- Row 3: TypeScriptAstAdapter -->
+  <text x="24" y="214" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">TypeScriptAstAdapter (tsAst...)</text>
+  <rect x="268" y="200" width="214" height="11" rx="3" fill="#f59e0b" fill-opacity="0.75" />
+  <rect x="268" y="213" width="127" height="11" rx="3" fill="#10b981" />
+  <text x="700" y="214" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11"> 7,166 &#x2192; </text>
+  <text x="768" y="214" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">4,248 (-40.7% | 100%)</text>
+
+  <!-- Row 4: indexRepository -->
+  <text x="24" y="248" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">indexRepository (repoIndexer.ts)</text>
+  <rect x="268" y="234" width="146" height="11" rx="3" fill="#f59e0b" fill-opacity="0.75" />
+  <rect x="268" y="247" width="90" height="11" rx="3" fill="#10b981" />
+  <text x="700" y="248" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11"> 4,911 &#x2192; </text>
+  <text x="768" y="248" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3,015 (-38.6% | 100%)</text>
+
+  <!-- Row 5: compressLogOutput -->
+  <text x="24" y="282" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">compressLogOutput (logComp...)</text>
+  <rect x="268" y="268" width="130" height="11" rx="3" fill="#f59e0b" fill-opacity="0.75" />
+  <rect x="268" y="281" width="41" height="11" rx="3" fill="#10b981" />
+  <text x="700" y="282" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11"> 4,351 &#x2192; </text>
+  <text x="768" y="282" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1,391 (-68.0% | 100%)</text>
+
+  <!-- Summary Row -->
+  <rect x="24" y="302" width="892" height="36" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <text x="40" y="324" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">AVERAGE ACROSS TASKS:</text>
+  <text x="220" y="324" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="12">8,206 &#x2192; 3,139 tokens</text>
+  <text x="410" y="324" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">57.7% saved vs naive</text>
+  <text x="588" y="324" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">88.3% saved vs full repo</text>
+  <text x="794" y="324" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Recall: 100%</text>
+
+  <!-- Section 2: Terminal / Test Log Compression -->
+  <rect x="24" y="352" width="892" height="58" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <text x="40" y="374" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">2) TERMINAL / CI FAILURE LOG COMPRESSION (Vitest + TypeScript + Stack-Trace Fixture)</text>
+  <text x="40" y="396" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">Lines: 79 raw &#x2192; 19 compressed    |    Tokens: 2,240 &#x2192; 275 (</text>
+  <text x="536" y="396" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">87.7% saved</text>
+  <text x="626" y="396" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11.5">)    |    Error Recall: </text>
+  <text x="794" y="396" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">100% (5/5)</text>
+</svg>
