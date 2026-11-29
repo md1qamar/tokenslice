@@ -5,6 +5,7 @@ import {
   buildAutoBenchmarkCases,
   buildCompactRepoMap,
   compressLogOutput,
+  getTokenizer,
   indexRepository,
   runBenchmark,
   sliceContext,
@@ -87,8 +88,8 @@ function printHelp(): void {
   console.log(`tokenslice v0.1.0 — Surgical AST Context Slicer & Log Compressor
 
 Usage:
-  tokenslice bench [dir] [--top N] [--json]       Run live AST + log compression benchmark on any codebase
-  tokenslice slice <dir> --query "..." [--budget N] [--json]
+  tokenslice bench [dir] [--top N] [--tokenizer ID] [--json]
+  tokenslice slice <dir> --query "..." [--budget N] [--tokenizer ID] [--json]
                                                   Slice minimal AST context for a coding task
   tokenslice map <dir>                            Print compact AST repo map
   tokenslice compress-log <file> [--json]         Compress a raw test/build/CI log file
@@ -106,6 +107,11 @@ function parseFlagValue(args: string[], flag: string): string | undefined {
   return undefined;
 }
 
+function commandDirectory(args: string[]): string {
+  const withValue = ['--tokenizer', '--top', '--query', '--budget'];
+  return args.find((arg, index) => index > 0 && !arg.startsWith('-') && !withValue.includes(args[index - 1])) ?? '.';
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const cmd = args[0];
@@ -121,19 +127,20 @@ async function main(): Promise<void> {
   }
 
   const asJson = args.includes('--json');
+  const tokenizer = getTokenizer(parseFlagValue(args, '--tokenizer'));
 
   if (cmd === 'bench') {
-    const dirArg = args.slice(1).find((a) => !a.startsWith('-')) ?? '.';
+    const dirArg = commandDirectory(args);
     const topRaw = parseFlagValue(args, '--top');
     const topCases = topRaw ? Math.max(1, Number(topRaw)) : 5;
-    const summary = await runBenchmark({ targetDir: dirArg, topCases });
+    const summary = await runBenchmark({ targetDir: dirArg, topCases, tokenizer });
     if (asJson) {
       console.log(JSON.stringify(summary, null, 2));
     } else {
       console.log(formatBenchmarkTable(summary));
       if (summary.codeCases.length > 0) {
         const preview = buildAutoBenchmarkCases(
-          await indexRepository(dirArg),
+          await indexRepository(dirArg, { tokenizer }),
           1
         )[0];
         if (preview) {
@@ -153,7 +160,7 @@ async function main(): Promise<void> {
   }
 
   if (cmd === 'slice') {
-    const dirArg = args.slice(1).find((a) => !a.startsWith('-')) ?? '.';
+    const dirArg = commandDirectory(args);
     const query = parseFlagValue(args, '--query') ?? '';
     if (!query) {
       console.error('Error: --query "..." is required for slice command.');
@@ -163,8 +170,8 @@ async function main(): Promise<void> {
     const budgetRaw = parseFlagValue(args, '--budget');
     const tokenBudget = budgetRaw ? Number(budgetRaw) : 4000;
     const includeRepoMap = args.includes('--map');
-    const index = await indexRepository(dirArg);
-    const result = sliceContext(index, { query, tokenBudget, includeRepoMap });
+    const index = await indexRepository(dirArg, { tokenizer });
+    const result = sliceContext(index, { query, tokenBudget, includeRepoMap }, tokenizer);
 
     if (asJson) {
       console.log(JSON.stringify(result, null, 2));

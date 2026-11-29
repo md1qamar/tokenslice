@@ -2,14 +2,40 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import {
   compressLogOutput,
   createCiFailureLogSample,
+  getTokenizer,
+  listTokenizers,
   indexRepository,
   runBenchmark,
   sliceContext,
 } from '../src/index.js';
+
+test('exact encodings use their own vocabulary and preserve the default estimator', () => {
+  assert.equal(getTokenizer().id, 'code-bpe-estimator');
+  for (const [id, expected] of [['tiktoken-cl100k_base', 9], ['tiktoken-o200k_base', 8]] as const) {
+    const tokenizer = getTokenizer(id);
+    assert.ok(listTokenizers().includes(tokenizer));
+    assert.equal(tokenizer.id, id);
+    assert.equal(tokenizer.countTokens('お誕生日おめでとう'), expected);
+    assert.equal(tokenizer.countTokens(''), 0);
+    assert.doesNotThrow(() => tokenizer.countTokens('<|endoftext|>'));
+    assert.equal(tokenizer.estimateCostUsd(1000), getTokenizer().estimateCostUsd(1000));
+  }
+});
+
+test('an installation without the optional peer falls back to the estimator', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tokenslice-no-peer-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.writeFile(path.join(dir, 'package.json'), '{"type":"module"}');
+  await fs.cp(new URL('../src/tokenizers/', import.meta.url), path.join(dir, 'tokenizers'), { recursive: true });
+  const isolated = await import(pathToFileURL(path.join(dir, 'tokenizers/index.js')).href);
+  assert.equal(isolated.getTokenizer('tiktoken-o200k_base'), isolated.getTokenizer());
+  assert.equal(isolated.listTokenizers().length, 1);
+});
 
 async function createFixtureRepo(): Promise<string> {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tokenslice-test-'));

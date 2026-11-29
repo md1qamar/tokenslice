@@ -1,6 +1,7 @@
 export * from './types.js';
 export {
   CodeBpeEstimator,
+  TiktokenAdapter,
   REFERENCE_MODEL_PRICING_PER_1M,
   getTokenizer,
   listTokenizers,
