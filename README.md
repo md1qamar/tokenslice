@@ -73,6 +73,10 @@ node dist/cli.js compress-log path/to/ci-failure.log
 
 ---
 
+### Exact token counts
+
+`bench` and `slice` use the code-aware estimator by default. To count with an exact encoding, install the optional peer with `npm install js-tiktoken` alongside TokenSlice and pass `--tokenizer tiktoken-cl100k_base` or `--tokenizer tiktoken-o200k_base`. When the peer is absent, both commands use the estimator. Cost estimates still use TokenSlice's reference rates.
+
 ## Extensible Architecture (Built for Future Major Updates)
 
 Every core subsystem uses clean adapter interfaces in [`src/types.ts`](src/types.ts):
@@ -87,7 +91,7 @@ Every core subsystem uses clean adapter interfaces in [`src/types.ts`](src/types
 * **`v0.3.0` (Planned — Visual Token X-Ray Dashboard):**
   * Interactive React/Vite UI showing repo token heatmaps, before/after slice previews, and live agent token-waste diagnostics.
 * **`v0.4.0` (Planned — Multi-Language & Hybrid Router):**
-  * Plug in Python/Go/Rust `LanguageAdapter`s (Tree-sitter) + exact `tiktoken` `TokenizerAdapter` + legal free/local (`Ollama`) vs. frontier task routing.
+  * Plug in Python/Go/Rust `LanguageAdapter`s (Tree-sitter) + legal free/local (`Ollama`) vs. frontier task routing.
 
 ---
 

@@ -41,6 +41,13 @@
     "typescript": "^5.8.0"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2"
+    "@types/node": "^22.10.2",
+    "js-tiktoken": "^1.0.21"
+  },
+  "peerDependencies": {
+    "js-tiktoken": "^1.0.21"
+  },
+  "peerDependenciesMeta": {
+    "js-tiktoken": { "optional": true }
   }
 }
